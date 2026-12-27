@@ -96,7 +96,7 @@ Open a fresh Alacritty window and run `neofetch`. For the palette alone, omit bo
 | Option | Behavior |
 | --- | --- |
 | `--otter` | Copies the shaded otter and appends [four settings](terminal/otter.conf) to your Neofetch config. Keeps your existing info fields. |
-| `--blur` | Starts Picom now and at XFCE login. Replaces XFWM compositing for the session. The [GLX rules](terminal/picom.conf) limit dual-Kawase blur to Alacritty. Shadows and VSync apply desktop-wide. |
+| `--blur` | Starts Picom now and at XFCE login. Replaces XFWM compositing for the session. The [GLX rules](terminal/picom.conf) limit dual-Kawase blur to Alacritty. Shadows and VSync apply desktop-wide. Firefox is excluded from shadows so no extra shadow outline appears around its window. |
 
 Already running Picom? Omit `--blur` and review the blur rules for your own config. Never run two compositors together. If GLX is unavailable, keep the 92% opacity without blur. The [launcher](terminal/blur.py) re-enables XFWM compositing when Picom exits.
 
