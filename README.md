@@ -2,11 +2,13 @@
 
 A dark, quiet XFCE desktop for one or two screens. Four small workspace buttons sit beside the session menu. The dock stays out of sight until you reach the bottom edge.
 
-![Misty Lake desktop with the dock revealed](previews/desktop.png)
+![Misty Lake with Alacritty, the Neofetch otter and the dock](previews/desktop-terminal.png)
 
-[Install with an AI assistant](AI-SETUP.md) · [Manual installation](#install) · [Restore your desktop](#restore) · [Wallpapers](#wallpapers)
+[Install with an AI assistant](AI-SETUP.md) · [Desktop](#install) · [Terminal & otter](#terminal) · [Restore your desktop](#restore) · [Wallpapers](#wallpapers)
 
 ## A closer look
+
+[View the clean desktop without the terminal](previews/desktop.png)
 
 ![Launcher and running windows](previews/dock.png)
 
@@ -19,7 +21,7 @@ The mountain opens the applications menu. The next four shortcuts launch your pr
 - **Scroll over the squares** to switch workspaces. The clock uses your system time.
 - **Reveal tray apps** with the arrow after grouping them. The first display hosts the system tray and Clipman.
 
-Screenshots come from a temporary 1920 × 1080 XFCE session with a demo account label, sample IP, weather and app windows. The dock is shown open. Your session menu displays your own username.
+Screenshots come from a temporary 1920 × 1080 XFCE session with a demo account label, sample IP, weather, system details and app windows. The dock is shown open. Your session menu displays your own username.
 
 ## Install
 
@@ -72,7 +74,57 @@ Once your tray apps are open, run this optional command to group them under the 
 /usr/bin/python3 setup.py group-tray
 ```
 
+## Terminal
+
+![Alacritty with the six-color shaded otter and a sample Neofetch readout](previews/terminal.png)
+
+The [Alacritty theme](terminal/alacritty.toml) uses midnight navy, off-white text, a pale blue cursor and 11 pt monospace. The background is 92% opaque. The [otter](terminal/otter-shaded.txt) is colored Unicode text, so it works without an image viewer or graphics protocol.
+
+The terminal installer works independently. If installing both parts, apply the desktop layout first. Run these commands from the repository as your desktop user. **The installer backs up and replaces your Alacritty TOML**, including any custom bindings. To keep a heavily customized config, merge the colors, window and font sections manually instead.
+
+### Full terminal setup
+
+Tested with Alacritty 0.15.1, Picom 12.5 and Neofetch on XFCE X11. Install Alacritty and Picom from your distribution first. The otter requires the original [Neofetch](https://github.com/dylanaraps/neofetch) command. Some distributions no longer ship it. Leave out `--otter` if it's unavailable.
+
+```bash
+/usr/bin/python3 terminal.py check --otter --blur
+/usr/bin/python3 terminal.py install --otter --blur
+```
+
+Open a fresh Alacritty window and run `neofetch`. For the palette alone, omit both flags from both commands.
+
+| Option | Behavior |
+| --- | --- |
+| `--otter` | Copies the shaded otter and appends [four settings](terminal/otter.conf) to your Neofetch config. Keeps your existing info fields. |
+| `--blur` | Starts Picom now and at XFCE login. Replaces XFWM compositing for the session. The [GLX rules](terminal/picom.conf) limit dual-Kawase blur to Alacritty. Shadows and VSync apply desktop-wide. |
+
+Already running Picom? Omit `--blur` and review the blur rules for your own config. Never run two compositors together. If GLX is unavailable, keep the 92% opacity without blur. The [launcher](terminal/blur.py) re-enables XFWM compositing when Picom exits.
+
+If a terminal appears blank under software-rendered GLX, try reloading only this Picom instance. The virtual preview display needed this step. If rendering still fails, restore and reinstall without `--blur`.
+
+```bash
+pkill -USR1 -u "$(id -u)" -f '^picom --config .*/misty-lake-terminal/picom[.]conf$'
+```
+
+For an otter on every interactive **zsh** startup, add this once to `~/.zshrc` if you want it. The installer leaves shell files and default applications alone.
+
+```zsh
+if [[ -o interactive && -t 1 ]] && command -v neofetch >/dev/null; then
+  neofetch
+fi
+```
+
+### Undo the terminal setup
+
+```bash
+/usr/bin/python3 terminal.py restore
+```
+
+This restores the saved files and stops only the Picom instance started by this installer. Private backups and the startup log live in `~/.config/misty-lake-terminal/` by default. Restore archives that directory with a timestamp. Remove the optional shell snippet manually if you added it.
+
 ## Restore
+
+If you installed both components, restore the terminal first. The command below restores the desktop layout only.
 
 From the cloned folder:
 
