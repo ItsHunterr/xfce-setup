@@ -1,0 +1,21 @@
+/* peaks dock */
+.xfce4-panel .tasklist button {border:0; border-radius:12px; background:radial-gradient(circle at 50% 95%, #8984ff 2px, transparent 3px);}
+.xfce4-panel .tasklist button:checked {background-color:rgba(157,163,208,.21);}
+.xfce4-panel .tasklist button:hover {background-color:rgba(200,204,255,.22);}
+#panel-2, #panel-4 {border-radius:16px 16px 0 0;}
+/* XFCE workspace squares */
+#pager-4 button, #pager-104 button {padding:0; min-width:20px; min-height:16px; margin:1px; border:0; border-radius:3px; background:#414659; color:#d5dbf2; font:0px monospace;}
+#pager-4 button:checked, #pager-104 button:checked {background:#a8b7ff; color:#101325;}
+#pager-4 button:hover, #pager-104 button:hover {background:#6872a1;}
+
+/* Quiet top bars */
+#applicationsmenu-1, #applicationsmenu-101 {margin-left:12px;}
+#pager-4, #pager-104 {margin:4px 18px;}
+#pager-4 button, #pager-104 button {min-width:15px; min-height:12px; margin:2px;}
+#actions-10, #actions-110 {margin-right:16px;}
+#genmon-42, #genmon-142 {margin:0 10px;}
+#applicationsmenu-1 button, #applicationsmenu-101 button {padding:0 17px;}
+#actions-10 button, #actions-110 button {padding:0 18px;}
+#clock-8 button {padding-left:130px;}
+#clock-108 button {padding-left:70px;}
+#pulseaudio-31 .recording-indicator, #pulseaudio-131 .recording-indicator { -gtk-icon-transform:scale(0);background:radial-gradient(circle at 82% 36%, #ff6976 3px, transparent 3.5px);}
