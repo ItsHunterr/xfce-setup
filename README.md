@@ -4,7 +4,7 @@ A dark, quiet XFCE desktop for one or two screens. Four small workspace buttons 
 
 ![Misty Lake with Alacritty, the Neofetch otter and the dock](previews/desktop-terminal.png)
 
-[Install with an AI assistant](AI-SETUP.md) · [Desktop](#install) · [Terminal & otter](#terminal) · [Restore your desktop](#restore) · [Wallpapers](#wallpapers)
+[Install with an AI assistant](AI-SETUP.md) · [Screenshot and clipboard setup](SCREENSHOTS.md) · [Desktop](#install) · [Terminal & otter](#terminal) · [Restore your desktop](#restore) · [Wallpapers](#wallpapers)
 
 ## A closer look
 

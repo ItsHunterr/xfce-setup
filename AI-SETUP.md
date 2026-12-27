@@ -48,5 +48,7 @@ palette, Picom blur for Alacritty and the shaded Neofetch otter.
    from the preview, both backup locations and the exact restore commands. When undoing
    both, restore terminal.py first and setup.py second.
 
+If I ask for regional screenshots, follow [SCREENSHOTS.md](SCREENSHOTS.md). Explain that its shortcut replaces an existing Alt + Shift + S binding. Keep Ksnip optional, check the stated Debian and Qt prerequisites, and ask before installing packages. Do not delete a cached screenshot unless I specifically request cleanup.
+
 Preferences: Misty Lake, all active displays up to two, Celsius, local time.
 ```
